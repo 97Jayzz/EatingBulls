@@ -1,17 +1,16 @@
 <?php
 require_once("models/ProductoDAO.php");
 require_once("models/IngredienteDAO.php");
+require_once("models/PedidoDAO.php");
 
 class carritoController {
 
-    // Ver el carrito
-    public function index() {
+    // Calcula líneas y total a partir de la sesión (precios siempre desde la BD)
+    private function calcular() {
         $lineas = [];
         $total = 0;
 
-        $carrito = $_SESSION['carrito'] ?? [];
-
-        foreach ($carrito as $clave => $item) {
+        foreach (($_SESSION['carrito'] ?? []) as $clave => $item) {
             $producto = ProductoDAO::getById($item['producto_id']);
             if ($producto === null) { continue; }   // producto borrado/desactivado
 
@@ -31,7 +30,7 @@ class carritoController {
                 }
             }
 
-            $subtotal = $precioUnitario * $item['cantidad'];
+            $subtotal = round($precioUnitario * $item['cantidad'],2);
             $total += $subtotal;
 
             $lineas[] = [
@@ -45,8 +44,17 @@ class carritoController {
             ];
         }
 
+        return ['lineas' => $lineas, 'total' => round($total, 2)];
+    }
+
+    // Ver el carrito
+    public function index() {
+        $datos  = $this->calcular();
+        $lineas = $datos['lineas'];
+        $total  = $datos['total'];
+
         // Los precios llevan IVA incluido: desglosamos
-        $base = $total / (1 + iva);
+        $base     = $total / (1 + iva);
         $cuotaIva = $total - $base;
 
         $view = "views/carrito/index.php";
@@ -117,6 +125,32 @@ class carritoController {
             unset($_SESSION['carrito'][$clave]);
         }
         header('Location:?controller=carrito'); exit;
+    }
+
+    // Finalizar pedido: solo con sesión iniciada
+    public function finalizar() {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location:?controller=carrito'); exit;
+        }
+
+        // Sin login -> al login. El carrito se mantiene en la sesión
+        if (!isset($_SESSION['usuario_id'])) {
+            header('Location:?controller=usuario&action=login'); exit;
+        }
+
+        $datos = $this->calcular();
+        if (empty($datos['lineas'])) {
+            header('Location:?controller=carrito'); exit;
+        }
+
+        $pedidoId = PedidoDAO::crear($_SESSION['usuario_id'], $datos['lineas'], $datos['total']);
+
+        if ($pedidoId === false) {
+            header('Location:?controller=carrito&error=1'); exit;
+        }
+
+        unset($_SESSION['carrito']);                  // vaciamos el carrito
+        header('Location:?controller=pedido'); exit;  // PRG -> mis pedidos
     }
 }
 ?>

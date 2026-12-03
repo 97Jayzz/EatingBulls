@@ -1,6 +1,10 @@
 <main class="carrito">
     <h1>Tu carrito</h1>
 
+    <?php if (isset($_GET['error'])): ?>
+        <p>No se ha podido guardar el pedido. Inténtalo de nuevo.</p>
+    <?php endif; ?>
+
     <?php if (empty($lineas)): ?>
         <p>Tu carrito está vacío.</p>
         <a href="?controller=carta">Ver la carta</a>
@@ -35,6 +39,16 @@
             <p>Base imponible: <?= number_format($base, 2, ',', '.') ?> €</p>
             <p>IVA (<?= iva * 100 ?>%): <?= number_format($cuotaIva, 2, ',', '.') ?> €</p>
             <p><strong>Total: <?= number_format($total, 2, ',', '.') ?> €</strong></p>
+
+            <?php if (isset($_SESSION['usuario_id'])): ?>
+                <form method="post" action="?controller=carrito&action=finalizar">
+                    <button type="submit">Finalizar pedido</button>
+                </form>
+            <?php else: ?>
+                <p>Inicia sesión para finalizar tu pedido.</p>
+                <a href="?controller=usuario&action=login">Iniciar sesión</a>
+            <?php endif; ?>
+
             <a href="?controller=carta">Seguir comprando</a>
         </div>
 
