@@ -243,15 +243,15 @@ INSERT INTO usuarios
 (nombre, email, password, telefono, direccion, fecha_nacimiento, rol)
 VALUES
 ('Carlos Martinez', 'carlos@gmail.com',
-'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi.',
+'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
 '600111222', 'Barcelona', '2000-05-12', 'usuario'),
 
 ('Laura Fernandez', 'laura@gmail.com',
-'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi.',
+'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
 '600333444', 'Badalona', '2002-08-20', 'usuario'),
 
 ('Administrador', 'admin@eatingbulls.com',
-'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi.',
+'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
 '600555666', 'Barcelona', '1995-03-10', 'admin');
 
 
