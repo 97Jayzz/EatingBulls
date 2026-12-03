@@ -12,9 +12,9 @@
  <div class="footer-col">
     <p>Connecta mediante</p>
     <div class="redes">
-        <a href="#" aria-label="X"><img src="img/icons/iconX.svg" alt=""></a>
-        <a href="#" aria-label="Facebook"><img src="img/icons/iconFacebook.svg" alt=""></a>
-        <a href="#" aria-label="Instagram"><img src="img/icons/iconInstagram.svg" alt=""></a>
+        <a href="https://x.com/redbullracing" aria-label="X" target="_blank"><img src="img/icons/iconX.svg" alt=""></a>
+        <a href="https://www.facebook.com/redbullracing/" aria-label="Facebook" target="_blank"><img src="img/icons/iconFacebook.svg" alt=""></a>
+        <a href="https://www.instagram.com/redbullracing/?hl=en" aria-label="Instagram" target="_blank"><img src="img/icons/iconInstagram.svg" alt=""></a>
     </div>
  </div>
 
