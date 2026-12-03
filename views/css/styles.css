@@ -438,3 +438,9 @@ body:not(:has(.categoria:target)) .pastilla:first-child {
     color: var(--color-texto);
     cursor: pointer;
 }
+
+.grid-extras{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}

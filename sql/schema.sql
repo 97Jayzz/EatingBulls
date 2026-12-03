@@ -88,6 +88,24 @@ CREATE TABLE IF NOT EXISTS producto_ingrediente (
 );
 
 -- =========================================
+-- TABLA: producto_extra
+-- (extras que se pueden añadir a cada producto)
+-- =========================================
+CREATE TABLE IF NOT EXISTS producto_extra (
+    producto_id INT NOT NULL,
+    ingrediente_id INT NOT NULL,
+
+    PRIMARY KEY (producto_id, ingrediente_id),
+
+    FOREIGN KEY (producto_id)
+        REFERENCES productos(id),
+
+    FOREIGN KEY (ingrediente_id)
+        REFERENCES ingredientes(id)
+);
+
+
+-- =========================================
 -- TABLA: oferta_producto
 -- =========================================
 CREATE TABLE IF NOT EXISTS oferta_producto (

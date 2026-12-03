@@ -1,6 +1,7 @@
 <?php
 
 require_once("models/ProductoDAO.php");
+require_once("models/IngredienteDAO.php");
 
 class cartaController{
 
@@ -38,6 +39,9 @@ class cartaController{
             header('Location:?controller=carta');
             exit;
         }
+
+        $incluidos = IngredienteDAO::getIncluidos($producto->getId());
+        $adicionales = IngredienteDAO::getAdicionales($producto->getId());
 
         $view = "views/productos/show.php";
 
