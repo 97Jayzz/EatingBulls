@@ -70,7 +70,9 @@ INSERT INTO ingredientes (nombre, precio_extra) VALUES
 ('Mousse de vainilla', 0.00),
 ('Chocolate blanco', 0.00),
 ('Frutos rojos', 0.80),
-('Chocolate azul', 0.00);
+('Chocolate azul', 0.00),
+('Cebolla crujiente', 0.80),
+('Carne', 3.00);
 
 
 -- =====================================================
@@ -233,6 +235,45 @@ INSERT INTO producto_ingrediente VALUES
 (23,41,1),(23,42,1),(23,43,1),(23,13,1),
 (24,44,1),(24,45,1),(24,46,1),
 (25,47,1),(25,48,1),(25,49,1),(25,46,1);
+
+
+-- =====================================================
+-- 4 bis. EXTRAS DISPONIBLES POR PRODUCTO
+-- =====================================================
+
+-- Hamburguesas (categoria 1)
+INSERT INTO producto_extra (producto_id, ingrediente_id)
+SELECT p.id, i.id
+FROM productos p
+JOIN ingredientes i
+  ON i.nombre IN ('Bacon', 'Cheddar', 'Cebolla crujiente', 'Carne', 'Pepinillos', 'Salsa BBQ')
+WHERE p.categoria_id = 1;
+
+-- Entrantes (categoria 2)
+INSERT INTO producto_extra (producto_id, ingrediente_id)
+SELECT p.id, i.id
+FROM productos p
+JOIN ingredientes i
+  ON i.nombre IN ('Cheddar fundido', 'Bacon', 'Salsa de la casa', 'Jalapenos')
+WHERE p.categoria_id = 2;
+
+-- Bebidas (categoria 3): sin extras
+
+-- Postres (categoria 4)
+INSERT INTO producto_extra (producto_id, ingrediente_id)
+SELECT p.id, i.id
+FROM productos p
+JOIN ingredientes i
+  ON i.nombre IN ('Helado de vainilla', 'Nata', 'Fruta', 'Toppings')
+WHERE p.categoria_id = 4;
+
+-- The Grand Tour Menu: solo hamburguesa, nachos y tacos (ids 21, 22 y 23)
+INSERT INTO producto_extra (producto_id, ingrediente_id)
+SELECT p.id, i.id
+FROM productos p
+JOIN ingredientes i
+  ON i.nombre IN ('Guacamole', 'Jalapenos', 'Cheddar', 'Mayonesa de chipotle')
+WHERE p.id IN (21, 22, 23);
 
 
 -- =====================================================
