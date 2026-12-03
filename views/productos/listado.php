@@ -31,7 +31,12 @@
                         <p><?= htmlspecialchars($producto->getDescripcion(), ENT_QUOTES, 'UTF-8') ?></p>
                         
                         <div class="precioBoton">
-                            <button type="button">Añadir al carrito</button>
+                            <form method="get" action="">
+                                <input type="hidden" name="controller" value="carta">
+                                <input type="hidden" name="action" value="show">
+                                <input type="hidden" name="id" value="<?= (int) $producto->getId() ?>">
+                                <button type="submit">Ver producto</button>
+                            </form>
                             <p><?= number_format((float) $producto->getPrecio(), 2, ',', '.') ?> €</p>
                         </div>
                     </article>

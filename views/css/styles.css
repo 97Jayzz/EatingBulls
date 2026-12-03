@@ -246,6 +246,10 @@ body:not(:has(.categoria:target)) .pastilla:first-child {
     padding: 0 25px;
 }
 
+.precioBoton form{
+    margin: 0;
+}
+
 .precioBoton button {
     padding: 10px 20px;
     border: none;
