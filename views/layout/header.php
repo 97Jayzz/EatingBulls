@@ -23,7 +23,7 @@
 
 <!-- CARRITO -->
     <div class="header-cart">
-        <a href="#">
+        <a href="?controller=carrito">
             <img src="img/icons/carrito.svg" alt="">
             <span>Carrito</span>
         </a>
