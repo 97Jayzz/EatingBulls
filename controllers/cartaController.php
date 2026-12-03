@@ -26,6 +26,20 @@ class cartaController{
         include ("views/main.php");
     }
 
+    
+    public function api(){
+        $metodo = $_SERVER['REQUEST_METHOD'];
+        if($metodo == "GET"){
+            $productos = ProductoDAO::getAllJson();
+            echo json_encode($productos);
+        } else if($metodo == "DELETE"){
+            $datos=json_decode(file_get_contents('php://input'),true);
+            // ProductoDAO::destroy($datos)
+            // http_response_code(500);
+           // echo json_encode("el numero recibido es: ".$datos);
+        }
+    }
+
     public function show(){
 
         if(!isset($_GET['id']) || !ctype_digit((string) $_GET['id'])){
